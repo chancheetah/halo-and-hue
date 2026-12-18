@@ -427,6 +427,66 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .field label.gopt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 #signupForm .field{margin-bottom:13px}
 #signupForm .sub{margin-bottom:18px}
+
+/* ===== checkout ===== */
+.scrim.co-scrim{z-index:13}
+.co{position:absolute;left:50%;top:50%;width:880px;height:700px;transform:translate(-50%,-46%);z-index:14;background:#fff;border-radius:30px;overflow:hidden;display:flex;opacity:0;pointer-events:none;transition:opacity .25s,transform .4s var(--ease);box-shadow:0 40px 90px -20px rgba(5,13,36,.7)}
+.co.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.co .x{position:absolute;right:16px;top:16px;z-index:3;background:rgba(255,255,255,.94)}
+.co-pay{display:grid;grid-template-columns:320px 1fr;width:100%;height:100%}
+.co-pay[hidden],.co-proc[hidden],.co-done[hidden]{display:none!important}
+.co-left{background:linear-gradient(160deg,#010F35 0%,#0D2358 60%,#1E3A78 130%);color:#fff;padding:30px 28px;display:flex;flex-direction:column;min-height:0}
+.co-left .kicker{color:var(--gold)}
+.co-left h2{margin:6px 0 14px;font-family:var(--display);font-weight:400;font-size:36px}
+.co-items{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column}
+.ci{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ci .thumb{width:40px;height:40px;border-radius:12px}
+.ci .thumb svg{width:26px;height:26px}
+.ci .n{font-size:14.5px;font-weight:600;line-height:1.2}
+.ci .t{font-size:12px;color:#AEB9D2;margin-top:2px}
+.ci .p{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px}
+.co-sum{margin:14px 0 0;display:grid;gap:8px;font-size:14.5px;color:#DCE3F1}
+.co-sum>div{display:flex;justify-content:space-between;gap:10px}
+.co-sum .save{color:var(--gold)}
+.co-sum>div>*{white-space:nowrap}
+.co-sum .tt{border-top:1px solid rgba(255,255,255,.22);padding-top:10px;color:#fff;align-items:baseline}
+.co-sum .tt b{font-family:var(--display);font-weight:400;font-size:30px;color:#fff;font-variant-numeric:tabular-nums}
+.co-right{padding:30px 30px 22px 30px;display:flex;flex-direction:column;overflow-y:auto;min-height:0}
+.co-right h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--berry-deep)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:18px;background:var(--lav-soft);margin-bottom:10px}
+.seg button{flex:1;height:42px;border:0;border-radius:14px;background:none;font-size:15px;font-weight:600;color:var(--ink)}
+.seg button.on{background:#fff;color:var(--plum);box-shadow:0 2px 6px rgba(10,26,68,.16)}
+.co-hint{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.paytabs{display:flex;gap:8px;margin-bottom:14px}
+.paytabs button{flex:1;height:44px;border-radius:14px;border:1.5px solid var(--lav);background:#fff;font-size:14.5px;font-weight:600;color:var(--ink)}
+.paytabs button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.paypanel[hidden]{display:none!important}
+.co-right .field{margin-bottom:10px}
+.co-right .field label{margin-bottom:5px}
+.co-right .field input{height:50px;border-radius:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cwrap{position:relative}
+.cwrap input{padding-right:80px}
+.cardmark{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.co-terms{margin:10px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.4}
+.applepay{width:100%;height:52px;border-radius:14px;background:#000;color:#fff;border:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:21px;font-weight:600;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif}
+.applepay svg{margin-top:-4px}
+.qr{width:160px;height:160px;margin:0 auto 12px;border-radius:16px;border:1.5px solid var(--lav);padding:8px;background:#fff}
+.qr svg{width:100%;height:100%;display:block}
+.spin{width:64px;height:64px;border-radius:50%;border:5px solid var(--lav);border-top-color:var(--navy);animation:spin 1s linear infinite;margin-bottom:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.co-proc{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.co-proc h2,.co-done h2{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:36px;line-height:1.1}
+.co-proc p,.co-done p{margin:0;font-size:16px;color:var(--muted)}
+.co-done{position:absolute;inset:0;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.done-ic{width:96px;height:96px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin-bottom:20px;box-shadow:0 0 0 8px rgba(224,195,132,.35)}
+.rec{width:460px;margin:22px 0 24px;background:#fff;border-radius:20px;padding:6px 22px 10px;box-shadow:0 0 0 1px rgba(10,26,68,.08),0 12px 26px -20px rgba(10,26,68,.45);display:grid}
+.rec>div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:15px}
+.rec>div+div{border-top:1px solid var(--line)}
+.rec span{color:var(--muted)}
+.rec b{font-variant-numeric:tabular-nums}
+.rec .pts b{color:var(--berry-deep)}
+.co-done .btn{flex:none;width:300px}
 </style>
 
 <div id="vp">
@@ -606,10 +666,71 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
      <div class="items" id="sheetItems"></div>
      <footer>
        <div class="total"><span>Subtotal</span><b id="sheetTotal">SGD 0</b></div>
+       <button class="btn pri big" id="checkoutBtn" disabled>Checkout</button>
        <p class="note">Your picks stay on this iPad for this session and clear when you sign out.</p>
-       <div class="btns"><button class="btn" id="clearBtn">Clear list</button><button class="btn pri" id="doneBtn">Keep browsing</button></div>
+       <div class="btns"><button class="btn" id="clearBtn">Clear list</button><button class="btn" id="doneBtn">Keep browsing</button></div>
      </footer>
    </aside>
+   <!-- CHECKOUT -->
+   <div class="scrim co-scrim" id="coScrim"></div>
+   <section class="co" id="checkout" role="dialog" aria-labelledby="coTitle" aria-hidden="true">
+     <button class="x" id="coClose" aria-label="Close checkout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A1A44" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+     <div class="co-pay" id="coPay">
+       <div class="co-left">
+         <span class="kicker">Order summary</span>
+         <h2 id="coTitle">Checkout</h2>
+         <div class="co-items" id="coItems"></div>
+         <div class="co-sum" id="coSum"></div>
+       </div>
+       <div class="co-right">
+         <h3>1. How would you like to get it?</h3>
+         <div class="seg" id="fulSeg" role="radiogroup" aria-label="How would you like to get it">
+           <button type="button" class="on" data-f="pickup" role="radio" aria-checked="true">Collect in store</button>
+           <button type="button" data-f="delivery" role="radio" aria-checked="false">Deliver to me</button>
+         </div>
+         <p class="co-hint" id="fulHint"></p>
+         <h3>2. Payment method</h3>
+         <div class="paytabs" id="payTabs" role="radiogroup" aria-label="Payment method">
+           <button type="button" class="on" data-m="card" role="radio" aria-checked="true">Card</button>
+           <button type="button" data-m="applepay" role="radio" aria-checked="false">Apple Pay</button>
+           <button type="button" data-m="paynow" role="radio" aria-checked="false">PayNow</button>
+         </div>
+         <div class="paypanel" id="payCard">
+           <div class="field"><label for="cNum">Card number</label><div class="cwrap"><input id="cNum" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="19"><span class="cardmark" id="cardMark"></span></div></div>
+           <div class="row2">
+             <div class="field"><label for="cExp">Expiry</label><input id="cExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
+             <div class="field"><label for="cCvc">CVC</label><input id="cCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+           </div>
+           <div class="field"><label for="cName">Name on card</label><input id="cName" autocomplete="cc-name" placeholder="Name as printed on the card"></div>
+           <p class="err" id="payErr" role="alert"></p>
+           <p class="co-terms" style="margin:-4px 0 10px;text-align:left">Demo card: 4242 4242 4242 4242, any future expiry and any CVC.</p>
+         </div>
+         <div class="paypanel" id="payApple" hidden>
+           <p class="co-hint" style="margin:2px 0 14px">Use the card saved in Wallet on this iPad.</p>
+           <button type="button" class="applepay" id="apBtn"><svg viewBox="0 0 24 24" width="20" height="24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 3 2.4 1.2 0 1.6-.8 3.1-.8 1.4 0 1.8.8 3.1.8 1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.9zM14.3 5.4c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.5z"/></svg><span>Pay</span></button>
+         </div>
+         <div class="paypanel" id="payNow" hidden>
+           <div class="qr" id="qr"></div>
+           <p class="co-hint" style="text-align:center;margin:0 0 14px">Scan with your banking app to pay <b id="pnAmt">SGD 0</b></p>
+           <button type="button" class="btn pri big" id="pnBtn">I have paid</button>
+         </div>
+         <button type="button" class="btn pri big" id="payBtn">Pay SGD 0</button>
+         <p class="co-terms">Prototype only. No real payment is taken and card details are not stored.</p>
+       </div>
+     </div>
+     <div class="co-proc" id="coProc" hidden>
+       <div class="spin" aria-hidden="true"></div>
+       <h2 id="coProcTitle">Securing your payment&#8230;</h2>
+       <p id="coProcMsg">Please keep this screen open.</p>
+     </div>
+     <div class="co-done" id="coDone" hidden>
+       <div class="done-ic" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#E0C384" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+       <h2 id="coDoneTitle">Payment complete</h2>
+       <p id="coDoneSub">Your order is confirmed.</p>
+       <div class="rec" id="coRec"></div>
+       <button type="button" class="btn pri big" id="coDoneBtn">Continue shopping</button>
+     </div>
+   </section>
   </div>
  </div>
 </div>
@@ -800,6 +921,7 @@ function togglePick(id){
 function zoneName(id){return ZONES.filter(function(z){return z.id===id;})[0].name;}
 function renderSheet(){
   var items=P.filter(function(p){return state.picks[p.id];});
+  var cb=document.getElementById('checkoutBtn');if(cb){cb.disabled=!items.length;cb.textContent=items.length?'Checkout \u00b7 '+money(items.reduce(function(s,p){return s+priceOf(p);},0)):'Checkout';}
   $('sheetSub').textContent=items.length?items.length+(items.length===1?' product':' products')+' saved':'Products you tapped to save';
   $('sheetItems').innerHTML=items.length?items.map(function(p){
     return '<div class="pi">'+icon(p)+'<div><div class="nm">'+esc(p.name)+'</div><div class="zn">'+esc(p.type)+' · '+esc(p.desc)+'</div></div><div class="pr">'+money(priceOf(p))+'</div>'+
@@ -849,6 +971,7 @@ screen_.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
+  if($('checkout').classList.contains('open')){closeCheckout();return;}
   if($('modal').classList.contains('open')){closeModal();return;}
   if($('scan').classList.contains('on')){stopScan();return;}
   if($('storeMenu').classList.contains('open')){toggleMenu(false);return;}
@@ -866,6 +989,7 @@ function productById(id){return P.filter(function(p){return p.id===id;})[0];}
 /* --- navigation --- */
 function go(v){
   if(v!=='face'&&state.zone)closeZone();
+  if($('checkout').classList.contains('open'))closeCheckout(true);
   if($('sheet').classList.contains('open'))closeSheet(true);
   toggleMenu(false);closeModal(true);
   screen_.setAttribute('data-view',v);
@@ -1009,6 +1133,8 @@ $('signupForm').addEventListener('submit',function(e){
   },700);
 });
 function signOut(){
+  if(co.busy)return;
+  if($('checkout').classList.contains('open'))closeCheckout(true);
   Object.keys(state.picks).forEach(function(k){delete state.picks[k];});
   store=C.homeStore;$('storeName').textContent=storeName();
   $('picksCount').textContent=0;$('picksBtn').classList.remove('has');
@@ -1145,13 +1271,153 @@ function renderAccount(){
    '<div class="col"><section class="card2"><div class="stats"><div class="stat"><b>'+C.points+'</b><span>Points</span>'+(warn?'<br><span class="warn">Expire in '+C.pointsExpireInDays+' days</span>':'')+'</div>'+
    '<div class="stat"><b>'+money(C.lifetimeSpend).replace('SGD ','')+'</b><span>Lifetime spend (SGD)</span></div><div class="stat"><b>'+C.purchaseCount+'</b><span>Purchases</span></div></div></section>'+
    '<section class="card2" style="flex:1;min-height:0;overflow:hidden"><h3>Recent purchases</h3><table class="tbl"><thead><tr><th>Date</th><th>Product</th><th>Where</th><th>Paid (SGD)</th></tr></thead><tbody>'+
-   (rows.length?rows.map(function(r){return '<tr><td>'+pdate(r.date,{day:'numeric',month:'short',year:'numeric'})+'</td><td>'+esc(r.name)+(r.qty>1?' \u00d7 '+r.qty:'')+'</td><td>'+esc(storeById(r.store))+'</td><td>'+r.value+'</td></tr>';}).join(''):'<tr><td colspan="4" style="color:var(--muted);padding:22px 8px">No purchases yet. Your first Halo &amp; Hue purchase will appear here.</td></tr>')+
+   (rows.length?rows.map(function(r){return '<tr><td>'+pdate(r.date,{day:'numeric',month:'short',year:'numeric'})+'</td><td>'+esc(r.name)+(r.qty>1?' \u00d7 '+r.qty:'')+'</td><td>'+esc(storeById(r.store))+'</td><td>'+money(r.value).replace('SGD ','')+'</td></tr>';}).join(''):'<tr><td colspan="4" style="color:var(--muted);padding:22px 8px">No purchases yet. Your first Halo &amp; Hue purchase will appear here.</td></tr>')+
    '</tbody></table></section></div>';
   el('soBtn').addEventListener('click',signOut);
 }
 
 function renderAll(){renderHome();renderPromos();renderShop();renderAccount();}
 function refreshViews(){renderHome();renderShop();}
+
+
+/* ================= checkout + payment ================= */
+var co={ful:'pickup',method:'card',order:null,busy:false};
+function coItems(){return P.filter(function(p){return state.picks[p.id];});}
+function coTotal(){return coItems().reduce(function(s,p){return s+priceOf(p);},0);}
+function coSavings(){return coItems().reduce(function(s,p){return s+(p.price-priceOf(p));},0);}
+function drawQR(seed){
+  var n=25,s=160/n,c='#0A1A44',r='';
+  function finder(x,y){return '<rect x="'+(x*s)+'" y="'+(y*s)+'" width="'+(7*s)+'" height="'+(7*s)+'" rx="'+(s*.8)+'" fill="'+c+'"/><rect x="'+((x+1)*s)+'" y="'+((y+1)*s)+'" width="'+(5*s)+'" height="'+(5*s)+'" rx="'+(s*.6)+'" fill="#fff"/><rect x="'+((x+2)*s)+'" y="'+((y+2)*s)+'" width="'+(3*s)+'" height="'+(3*s)+'" fill="'+c+'"/>';}
+  var h=2166136261;String(seed).split('').forEach(function(ch){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0;});
+  function rnd(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+    if((x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9))continue;
+    if(rnd()<0.47)r+='<rect x="'+(x*s)+'" y="'+(y*s)+'" width="'+s+'" height="'+s+'" fill="'+c+'"/>';
+  }
+  r+=finder(0,0)+finder(n-7,0)+finder(0,n-7);
+  $('qr').innerHTML='<svg viewBox="0 0 160 160" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
+}
+function renderCheckout(){
+  var it=coItems(),tot=coTotal(),sav=coSavings();
+  $('coItems').innerHTML=it.map(function(p){
+    return '<div class="ci">'+icon(p)+'<div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(p.type)+'</div></div><div class="p">'+money(priceOf(p))+'</div></div>';
+  }).join('');
+  $('coSum').innerHTML='<div><span>Subtotal</span><span>'+money(tot)+'</span></div>'+
+    (sav>0?'<div class="save"><span>Member savings</span><span>\u2212'+money(sav)+'</span></div>':'')+
+    '<div><span>'+(co.ful==='delivery'?'Delivery':'Collection')+'</span><span>Free</span></div>'+
+    '<div class="tt"><span>Total</span><b id="coTot">'+money(tot)+'</b></div>';
+  $('fulHint').textContent=co.ful==='delivery'?'Free delivery with your member offer, until 31 Dec 2026.':'Ready to collect at '+storeName()+'. We will email you when it is ready.';
+  $('payBtn').textContent='Pay '+money(tot);
+  $('pnAmt').textContent=money(tot);
+  drawQR(tot+'|'+it.length);
+}
+function setFul(f){
+  co.ful=f;
+  document.querySelectorAll('#fulSeg button').forEach(function(b){var on=b.getAttribute('data-f')===f;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+  renderCheckout();
+}
+function selectPay(m){
+  co.method=m;
+  document.querySelectorAll('#payTabs button').forEach(function(b){var on=b.getAttribute('data-m')===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');});
+  $('payCard').hidden=m!=='card';$('payApple').hidden=m!=='applepay';$('payNow').hidden=m!=='paynow';
+  $('payBtn').hidden=m!=='card';
+  $('payErr').textContent='';
+}
+$('fulSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setFul(b.getAttribute('data-f'));});
+$('payTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)selectPay(b.getAttribute('data-m'));});
+function openCheckout(){
+  if(!coItems().length){toast('Add products to My picks first.');return;}
+  co.order=null;co.busy=false;
+  $('coPay').hidden=false;$('coProc').hidden=true;$('coDone').hidden=true;$('coClose').hidden=false;
+  $('payErr').textContent='';
+  setFul('pickup');selectPay('card');
+  $('checkout').classList.add('open');$('coScrim').classList.add('open');$('checkout').setAttribute('aria-hidden','false');
+  $('live').textContent='Checkout';
+  setTimeout(function(){var f=$('cNum');if(!f.value)f.focus();},160);
+}
+function closeCheckout(quiet){
+  if(co.busy)return;
+  $('checkout').classList.remove('open');$('coScrim').classList.remove('open');$('checkout').setAttribute('aria-hidden','true');
+  co.order=null;$('coClose').hidden=false;
+  $('coPay').hidden=false;$('coProc').hidden=true;$('coDone').hidden=true;
+  if(!quiet)$('picksBtn').focus();
+}
+$('checkoutBtn').addEventListener('click',openCheckout);
+$('coClose').addEventListener('click',function(){closeCheckout();});
+$('coScrim').addEventListener('click',function(){closeCheckout();});
+
+/* card helpers */
+function luhn(n){var t=0,a=false;for(var i=n.length-1;i>=0;i--){var d=+n[i];if(a){d*=2;if(d>9)d-=9;}t+=d;a=!a;}return t%10===0;}
+function cardBrand(n){if(/^4/.test(n))return 'VISA';if(/^(5[1-5]|2[2-7])/.test(n))return 'MASTERCARD';if(/^3[47]/.test(n))return 'AMEX';if(/^3[068]/.test(n))return 'DINERS';return '';}
+$('cNum').addEventListener('input',function(){
+  var v=this.value.replace(/\D/g,'').slice(0,16);
+  this.value=v.replace(/(.{4})/g,'$1 ').trim();
+  $('cardMark').textContent=cardBrand(v);
+});
+$('cExp').addEventListener('input',function(){
+  var v=this.value.replace(/\D/g,'').slice(0,4);
+  this.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v;
+});
+$('cCvc').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4);});
+['cNum','cExp','cCvc','cName'].forEach(function(id){$(id).addEventListener('input',function(){if($('payErr').textContent)$('payErr').textContent='';});});
+function cardErr(){
+  var num=$('cNum').value.replace(/\s/g,''),exp=$('cExp').value,cvc=$('cCvc').value,name=$('cName').value.trim();
+  if(num.length<15||!luhn(num))return 'Enter a valid card number.';
+  var m=/^(\d{2})\/(\d{2})$/.exec(exp);
+  if(!m||+m[1]<1||+m[1]>12)return 'Enter the expiry date as MM/YY.';
+  if(new Date(2000+(+m[2]),(+m[1]),1)<=new Date())return 'That card has expired.';
+  if(cvc.length<3)return 'Enter the 3-digit security code.';
+  if(name.length<2)return 'Enter the name on the card.';
+  return '';
+}
+function startPay(method){
+  if(co.busy)return;
+  co.busy=true;
+  var it=coItems(),tot=coTotal();
+  co.order={no:'HH-'+String(Math.floor(100000+Math.random()*900000)),total:tot,items:it,points:Math.round(tot),ful:co.ful,method:method,store:store};
+  $('coPay').hidden=true;$('coProc').hidden=false;$('coDone').hidden=true;$('coClose').hidden=true;
+  $('coProcTitle').textContent=method==='paynow'?'Confirming your PayNow payment\u2026':'Securing your payment\u2026';
+  setTimeout(function(){
+    var r=co.order,iso=new Date().toISOString().slice(0,10);
+    C.purchases=C.purchases||[];
+    r.items.forEach(function(p){C.purchases.unshift({date:iso,sku:p.id,name:p.name,qty:1,value:priceOf(p),store:r.ful==='delivery'?'ONL':r.store});});
+    C.purchaseCount=(C.purchaseCount||0)+r.items.length;
+    C.lifetimeSpend=Math.round(((C.lifetimeSpend||0)+r.total)*100)/100;
+    C.points=(C.points||0)+r.points;
+    if(C.daysSinceLastPurchase==null)C.daysSinceLastPurchase=0;
+    co.busy=false;
+    $('coProc').hidden=true;$('coDone').hidden=false;
+    $('coDoneTitle').textContent='Thank you, '+first;
+    $('coDoneSub').textContent='Your payment was successful.';
+    $('coRec').innerHTML=
+      '<div><span>Order number</span><b>'+r.no+'</b></div>'+
+      '<div><span>Paid with</span><b>'+(r.method==='card'?'Card':r.method==='applepay'?'Apple Pay':'PayNow')+'</b></div>'+
+      '<div><span>'+(r.ful==='delivery'?'Delivering to your home':'Ready to collect at '+esc(storeById(r.store)))+'</span><b>'+(r.ful==='delivery'?'In 2 to 3 days':'From tomorrow')+'</b></div>'+
+      '<div><span>Amount paid</span><b>'+money(r.total)+'</b></div>'+
+      '<div class="pts"><span>Points earned</span><b>+'+r.points+'</b></div>';
+    $('live').textContent='Payment complete. Order '+r.no;
+    $('coDoneBtn').focus();
+  },1800);
+}
+$('payBtn').addEventListener('click',function(){
+  if(co.busy)return;
+  var err=cardErr();$('payErr').textContent=err;
+  if(err)return;
+  startPay('card');
+});
+$('apBtn').addEventListener('click',function(){startPay('applepay');});
+$('pnBtn').addEventListener('click',function(){startPay('paynow');});
+function finishCheckout(){
+  var no=co.order?co.order.no:'';
+  Object.keys(state.picks).forEach(function(k){delete state.picks[k];});
+  $('picksCount').textContent=0;$('picksBtn').classList.remove('has');
+  closeCheckout(true);closeSheet(true);
+  renderSheet();renderAll();
+  if(state.zone)renderList(ZONES.filter(function(z){return z.id===state.zone;})[0]);
+  if(no)toast('Order '+no+' confirmed. Thank you, '+first+'!');
+  go('shop');
+}
+$('coDoneBtn').addEventListener('click',finishCheckout);
 
 /* ---------- scale the iPad to the window ---------- */
 var dev=$('device'),vp=$('vp');
